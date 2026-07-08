@@ -1,1 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+    body{background-color: black;
+        opacity: 50%;
+    }
+    main{
+        background-color: cyan;
+       padding: 15px;
+        margin-top: 40px;
+    }
+    form{
+        background: linear-gradient(cyan,magenta,blue,white,blue,green);
+        padding:15px;
+        border-radius: 9px;
+    }
+    input{color: magenta;
+        background-color: white;
+        opacity: 65%;
+        height: 135px;
+        font-size: 24px;
+        border:  none;
+        text-align: center;
+        border-radius: 50%;
+        padding:10px;
+        width: 55%;
+    }
+    button{
+        padding: 18px;
+        color: red;
+        font-size: 20px;
+        background-color: aqua;
+        border-radius: 5px;
+        margin-left: 1px;
+        width: 57px;
+    }
+    button[id="equal"]{
+        margin-top: 22px;
+        background-color: cyan;
+    }
+    div[id="output"],h1{color: white;
+        margin-left: 13px;
+        font-size: 45px;
+    }
+    </style>
+</head>
 
+<body>
+    <main>
+        <center>
+            <h1>Online Calculator</h1>           
+        </center>
+    <form>
+        <center>
+              <input type="number" id="first" placeholder="First number"><br><br>
+              <button id="p">+</button>
+              <button id="m">-</button>
+              <button id="t">*</button>
+              <button id="d">/</button><br><br>
+              <input type="number" id="second" placeholder="Second number"><br>
+              <button id="equal">=</button> <br><br>
+
+<div id="output">
+            Answer
+</div>
+</center>
+    </form>
+
+
+    <script>
+
+        // INPUTS
+        let first = document.getElementById("first");
+        let second = document.getElementById("second");
+
+        // BUTTONS
+        let plus = document.getElementById("p");
+        let minus = document.getElementById("m");
+        let times = document.getElementById("t");
+        let divide = document.getElementById("d");
+        let equal = document.getElementById("equal");
+
+        // OUTPUT
+        let output = document.getElementById("output");
+
+        // STORE OPERATION
+        let operation = "";
+
+
+        // SELECT PLUS
+        plus.addEventListener("click", function(event){
+
+            event.preventDefault();
+
+            operation = "+";
+
+        });
+
+
+        // SELECT MINUS
+        minus.addEventListener("click", function(event){
+
+            event.preventDefault();
+
+            operation = "-";
+
+        });
+
+
+        // SELECT MULTIPLY
+        times.addEventListener("click", function(event){
+
+            event.preventDefault();
+
+            operation = "*";
+
+        });
+
+
+        // SELECT DIVIDE
+        divide.addEventListener("click", function(event){
+
+            event.preventDefault();
+
+            operation = "/";
+
+        });
+
+
+        // EQUAL BUTTON
+        equal.addEventListener("click", function(event){
+
+            event.preventDefault();
+
+            let num1 = Number(first.value);
+            let num2 = Number(second.value);
+
+            let answer;
+
+
+            // CONDITIONS
+            if(operation == "+"){
+
+                answer = num1 + num2;
+
+            }
+
+            else if(operation == "-"){
+
+                answer = num1 - num2;
+
+            }
+
+            else if(operation == "*"){
+
+                answer = num1 * num2;
+
+            }
+
+            else if(operation == "/"){
+
+                answer = num1 / num2;
+
+            }
+
+            // DISPLAY RESULT
+            output.innerHTML = answer;
+
+        });
+
+    </script>
+    </main>
+</body>
+</html>
